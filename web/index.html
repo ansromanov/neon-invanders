@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Neon Invaders</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #05020c; }
+      canvas { position: fixed; inset: 0; width: 100% !important; height: 100% !important; outline: none; touch-action: none; }
+      #message { position: fixed; inset: 0; display: grid; place-content: center; padding: 2rem; color: #39ff14; font: 1.1rem system-ui, sans-serif; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="message" role="status">Loading…</div>
+    <script type="module">
+      import init from "./neon-invaders.js";
+      const message = document.getElementById("message");
+      init().catch((e) => { message.textContent = `Neon Invaders cannot start: ${e}`; });
+    </script>
+  </body>
+</html>
